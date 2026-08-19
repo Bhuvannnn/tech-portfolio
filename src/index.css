@@ -1,11 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --font-display: "Plus Jakarta Sans", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748b;
+}
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+    background-color: #fff;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: #7c9a9a;
+    color: #fff;
+  }
+}
 @keyframes flowingGradient {
   0% {
     background-position: 0% 50%;
@@ -103,8 +138,38 @@
   animation: blink 1s step-end infinite;
 }
 
-:root{
-  font-family: "IBM Plex Sans", "Inter", sans-serif;
+@layer components {
+/* Typography scale — display (Plus Jakarta), body (IBM Plex Sans), labels (mono) */
+.type-hero-display {
+  @apply font-display text-[clamp(2.625rem,5.5vw,3.875rem)] font-semibold tracking-tightest leading-[1.05] text-ink;
+}
+
+.type-hero-role {
+  @apply font-display text-[1.375rem] sm:text-[1.625rem] font-medium tracking-tight text-ink;
+}
+
+.type-section-title {
+  @apply font-display text-[1.875rem] sm:text-[2.125rem] lg:text-[2.375rem] font-semibold tracking-display leading-[1.15] text-ink;
+}
+
+.type-card-title {
+  @apply font-display text-xl font-semibold tracking-tight text-ink;
+}
+
+.type-label {
+  @apply font-mono text-[0.8125rem] sm:text-sm font-medium uppercase tracking-[0.14em] text-ink-subtle;
+}
+
+.type-body {
+  @apply text-[1.0625rem] sm:text-lg text-ink-muted leading-[1.7];
+}
+
+.type-body-sm {
+  @apply text-base text-ink-muted leading-relaxed;
+}
+
+.type-nav {
+  @apply font-mono text-[0.9375rem] lg:text-base font-medium tracking-wide;
 }
 
 /* Unified Design System - Pastel Theme */
@@ -114,19 +179,20 @@
 }
 
 .corporate-section {
-  @apply py-16 px-4 sm:px-6 lg:px-8;
+  @apply py-10 sm:py-14;
 }
 
 .corporate-heading {
-  @apply text-3xl lg:text-4xl font-bold text-slate-800 mb-12 text-left;
+  @apply type-section-title mb-8 sm:mb-10 text-left;
 }
 
 .corporate-subheading {
-  @apply text-xl font-semibold text-slate-700 mb-6;
+  @apply font-display text-lg font-semibold tracking-tight text-ink mb-4;
 }
 
 .corporate-text {
-  @apply text-slate-600 leading-relaxed;
+  @apply type-body;
+}
 }
 
 /* Unified Color Scheme - Sophisticated Pastel Palette for White Background */
@@ -233,4 +299,75 @@
   height: 1px;
   width: 200vw;
   background-color: rgba(124, 154, 154, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flowing-gradient-text {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* About document frame — graceful close into open editorial sections */
+.about-frame-close {
+  position: relative;
+  height: 1.5rem;
+  width: 100%;
+  overflow: hidden;
+}
+
+.about-frame-close::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -100vw;
+  z-index: -2;
+  width: 200vw;
+  background: repeating-linear-gradient(
+    315deg,
+    rgb(226 232 240) 0,
+    rgb(226 232 240) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+  opacity: 0.45;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+}
+
+/* Editorial sections below About — open layout, no column rails */
+.editorial-section {
+  @apply corporate-section;
+}
+
+.editorial-inner {
+  @apply max-w-6xl w-full;
+}
+
+.editorial-heading {
+  @apply corporate-heading !mb-6;
+}
+
+.editorial-list {
+  @apply flex flex-col gap-4 sm:gap-2 pl-5 sm:pl-6 md:pl-8;
+}
+
+.editorial-list-row {
+  @apply flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-2;
+}
+
+.editorial-body {
+  @apply pl-5 sm:pl-6 md:pl-8;
+}
+
+.editorial-list-title {
+  @apply font-display text-ink font-medium leading-[1.6] shrink-0;
+}
+
+.editorial-list-meta {
+  @apply type-body text-ink-muted leading-[1.6] flex-1 min-w-0 text-pretty;
 }

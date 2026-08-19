@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { FaFileAlt, FaTerminal, FaBars, FaTimes } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { FaBars, FaTimes } from 'react-icons/fa';
 import { Link } from 'react-scroll';
-// Removed unused logo import
+
+const NAV_SECTIONS = ['about', 'education', 'experience', 'projects', 'contact'];
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -10,12 +10,9 @@ const Navbar = () => {
     const [activeSection, setActiveSection] = useState('');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-
-
     const handleResumeClick = () => {
-        const baseUrl = process.env.NODE_ENV === 'development' ? '' : '';
-        window.open(`${baseUrl}/Bhuvan%20Resume.pdf`, "_blank");
-    }
+        window.open('/Bhuvan%20Resume.pdf', '_blank');
+    };
 
     useEffect(() => {
         const handleScroll = () => {
@@ -23,22 +20,17 @@ const Navbar = () => {
 
             const totalScroll = document.documentElement.scrollTop;
             const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scroll = `${totalScroll / windowHeight * 100}%`;
-            setScrollProgress(scroll);
-            
-            // Determine active section based on scroll position
-            // Map section IDs to navbar section names
+            setScrollProgress(windowHeight > 0 ? (totalScroll / windowHeight) * 100 : 0);
+
             const sectionMap = {
-                'about': 'about',
-                'education': 'education',
-                'experience': 'experience',
-                'technologies': 'skills',  // technologies section maps to 'skills' in navbar
-                'projects': 'projects',
-                'contact': 'contact'
+                about: 'about',
+                education: 'education',
+                experience: 'experience',
+                projects: 'projects',
+                contact: 'contact',
             };
-            
-            // Check sections in order of appearance
-            const sectionIds = ['about', 'education', 'experience', 'technologies', 'projects', 'contact'];
+
+            const sectionIds = ['about', 'education', 'experience', 'projects', 'contact'];
             for (const sectionId of sectionIds) {
                 const element = document.getElementById(sectionId);
                 if (element) {
@@ -50,176 +42,123 @@ const Navbar = () => {
                 }
             }
         };
-        window.addEventListener('scroll', handleScroll);
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    const scrollTarget = (section) =>
+        section === 'about' ? 'about-content' : section;
 
-
-    const toggleMobileMenu = () => {
-        setMobileMenuOpen(!mobileMenuOpen);
-    };
-
-    const closeMobileMenu = () => {
-        setMobileMenuOpen(false);
-    };
+    const navItemClass = (active) =>
+        `relative py-1 cursor-pointer transition-colors duration-200 ${
+            active
+                ? 'text-ink'
+                : 'text-ink-subtle hover:text-ink'
+        }`;
 
     return (
         <>
-            <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                isScrolled ? 'bg-white/60 backdrop-blur-md border-b border-[#7C9A9A]/30' : 'bg-transparent'
-            } py-3 px-4`}>
-                <div className="container mx-auto">
-                    <div className="flex items-center justify-between gap-4">
-                        {/* Logo Area */}
-                        <div className="flex items-center flex-shrink-0">
-                            <motion.div 
-                                className="flex items-center"
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.8, ease: "easeOut" }}
-                            >
-                                <span className="font-mono text-slate-800 text-xl font-medium tracking-tight whitespace-nowrap">
-                                    bhuvan
-                                </span>
-                            </motion.div>
-                        </div>
-                        
-                        {/* Mobile Menu Button */}
-                        <div className="md:hidden">
-                            <button 
-                                className="text-slate-800 p-2 focus:outline-none hover:text-[#7C9A9A] transition-colors" 
-                                onClick={toggleMobileMenu}
-                            >
-                                {mobileMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-                            </button>
-                        </div>
+            <div className="fixed top-0 left-0 w-full h-px bg-[#7C9A9A]/15 z-50 pointer-events-none">
+                <div
+                    className="h-full bg-gradient-to-r from-[#7C9A9A] via-[#D4A5A5] to-[#A8B8D1] transition-all duration-300 ease-out"
+                    style={{ width: `${scrollProgress}%` }}
+                />
+            </div>
 
-                        {/* Desktop Navigation */}
-                        {/* Container for desktop nav items with stagger animation */}
-                        <motion.div
-                            className="hidden md:flex items-center justify-end gap-2 lg:gap-3 xl:gap-4 font-mono text-xs lg:text-sm flex-nowrap"
-                            initial="hidden"
-                            animate="visible"
-                            variants={{
-                                hidden: { opacity: 0 },
-                                visible: {
-                                    opacity: 1,
-                                    transition: {
-                                        delayChildren: 0.5, // Start after logo fades in
-                                        staggerChildren: 0.1
-                                    }
-                                }
-                            }}
+            <nav
+                className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
+                    isScrolled || mobileMenuOpen
+                        ? 'bg-white/70 backdrop-blur-md border-b border-[#7C9A9A]/15'
+                        : 'bg-transparent'
+                }`}
+            >
+                <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                    <div className="flex items-center justify-between h-14">
+                        <Link
+                            to="about-content"
+                            smooth
+                            duration={500}
+                            offset={-80}
+                            className="type-nav text-ink hover:text-[#5A7A7A] transition-colors cursor-pointer"
+                            onClick={() => setMobileMenuOpen(false)}
                         >
-                            {['about', 'education', 'experience', 'skills', 'projects', 'contact'].map((section, index) => (
-                                <motion.div
-                                    key={index}
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    variants={{ // Add variants for individual items
-                                        hidden: { opacity: 0, y: -10 },
-                                        visible: { opacity: 1, y: 0 }
-                                    }}
-                                    className={`px-2 md:px-3 lg:px-4 py-2 rounded-lg border transition-all duration-300 backdrop-blur-sm whitespace-nowrap ${
-                                        activeSection === section 
-                                            ? 'border-[#7C9A9A] bg-[#7C9A9A]/30 text-slate-800 shadow-lg shadow-[#7C9A9A]/30' 
-                                            : 'border-[#7C9A9A]/40 bg-white/40 hover:border-[#7C9A9A] hover:bg-[#7C9A9A]/20 hover:shadow-lg hover:shadow-[#7C9A9A]/20 text-slate-700'
-                                    }`}
-                                >
+                            bhuvan
+                        </Link>
+
+                        <button
+                            type="button"
+                            className="md:hidden text-ink p-2 -mr-2 focus:outline-none hover:text-[#7C9A9A] transition-colors"
+                            onClick={() => setMobileMenuOpen((open) => !open)}
+                            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                            aria-expanded={mobileMenuOpen}
+                        >
+                            {mobileMenuOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
+                        </button>
+
+                        <div className="hidden md:flex items-center gap-6 lg:gap-7 type-nav">
+                            {NAV_SECTIONS.map((section) => (
+                                <div key={section} className={navItemClass(activeSection === section)}>
                                     <Link
-                                        to={section === 'skills' ? 'technologies' : section === 'about' ? 'about-content' : section}
-                                        smooth={true}
+                                        to={scrollTarget(section)}
+                                        smooth
                                         duration={500}
                                         offset={-80}
-                                        className="cursor-pointer flex items-center"
+                                        className="block"
                                         onSetActive={() => setActiveSection(section)}
                                     >
-                                        <span>{section.charAt(0).toUpperCase() + section.slice(1)}</span>
+                                        {section.charAt(0).toUpperCase() + section.slice(1)}
                                     </Link>
-                                </motion.div>
+                                    {activeSection === section && (
+                                        <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-[#7C9A9A] to-[#A8B8D1]" />
+                                    )}
+                                </div>
                             ))}
-                            
-                            {/* Resume Link */}
-                            <motion.div
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                variants={{ // Add variants for individual items
-                                    hidden: { opacity: 0, y: -10 },
-                                    visible: { opacity: 1, y: 0 }
-                                }}
-                                className="px-2 md:px-3 lg:px-4 py-2 rounded-lg border border-[#7C9A9A]/40 bg-white/40 hover:border-[#7C9A9A] hover:bg-[#7C9A9A]/20 hover:shadow-lg hover:shadow-[#7C9A9A]/20 cursor-pointer transition-all duration-300 backdrop-blur-sm text-slate-700 whitespace-nowrap"
+                            <button
+                                type="button"
                                 onClick={handleResumeClick}
+                                className="text-ink-subtle hover:text-ink transition-colors border-l border-[#7C9A9A]/25 pl-6"
                             >
-                                <span>Resume</span>
-                            </motion.div>
-                        </motion.div>
+                                Resume
+                            </button>
+                        </div>
                     </div>
                 </div>
             </nav>
-            
-            {/* Mobile Navigation Menu */}
-            <AnimatePresence>
-                {mobileMenuOpen && (
-                    <motion.div 
-                        className="fixed top-[60px] left-0 right-0 bg-white/60 backdrop-blur-md border-b border-[#7C9A9A]/30 shadow-2xl shadow-[#7C9A9A]/20 z-40 py-6 px-6 md:hidden"
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.2 }}
-                    >
-                        <div className="flex flex-col gap-3 font-mono text-sm">
-                            {['about', 'education', 'experience', 'skills', 'projects', 'contact'].map((section, index) => (
-                                <motion.div
-                                    key={index}
-                                    whileTap={{ scale: 0.95 }}
-                                    className={`px-4 py-3 rounded-lg border transition-all duration-300 backdrop-blur-sm ${
-                                        activeSection === section 
-                                            ? 'border-[#7C9A9A] bg-[#7C9A9A]/30 text-slate-800 shadow-lg shadow-[#7C9A9A]/30' 
-                                            : 'border-[#7C9A9A]/40 bg-white/40 hover:border-[#7C9A9A] hover:bg-[#7C9A9A]/20 hover:shadow-lg hover:shadow-[#7C9A9A]/20 text-slate-700'
-                                    }`}
-                                >
-                                    <Link
-                                        to={section === 'skills' ? 'technologies' : section === 'about' ? 'about-content' : section}
-                                        smooth={true}
-                                        duration={500}
-                                        offset={-80}
-                                        className="cursor-pointer flex items-center"
-                                        onSetActive={() => setActiveSection(section)}
-                                        onClick={closeMobileMenu}
-                                    >
-                                        <span>{section.charAt(0).toUpperCase() + section.slice(1)}</span>
-                                    </Link>
-                                </motion.div>
-                            ))}
-                            
-                            {/* Resume Link */}
-                            <div className="flex flex-wrap gap-2 mt-2">
-                                <motion.div
-                                    whileTap={{ scale: 0.95 }}
-                                    className="px-4 py-3 rounded-lg border border-[#7C9A9A]/40 bg-white/40 hover:border-[#7C9A9A] hover:bg-[#7C9A9A]/20 hover:shadow-lg hover:shadow-[#7C9A9A]/20 cursor-pointer transition-all duration-300 backdrop-blur-sm text-slate-700"
-                                    onClick={() => {
-                                        handleResumeClick();
-                                        closeMobileMenu();
-                                    }}
-                                >
-                                    <span>Resume</span>
-                                </motion.div>
-                            </div>
-                        </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-            
-            {/* Progress Bar - Pastel Style */}
-            <div className="fixed top-0 left-0 w-full h-1 bg-white/50 backdrop-blur-sm z-50">
-                <div 
-                    className="h-full bg-gradient-to-r from-[#7C9A9A] via-[#D4A5A5] to-[#A8B8D1] transition-all duration-300 ease-out shadow-lg shadow-[#7C9A9A]/30"
-                    style={{ width: scrollProgress }}
-                ></div>
-            </div>
-            
 
+            {mobileMenuOpen && (
+                <div className="fixed top-14 left-0 right-0 bg-white/90 backdrop-blur-md border-b border-[#7C9A9A]/15 z-30 py-3 px-4 md:hidden">
+                    <div className="max-w-6xl mx-auto flex flex-col type-nav">
+                        {NAV_SECTIONS.map((section) => (
+                            <Link
+                                key={section}
+                                to={scrollTarget(section)}
+                                smooth
+                                duration={500}
+                                offset={-80}
+                                className={`py-2.5 border-b border-[#7C9A9A]/10 last:border-0 ${
+                                    activeSection === section ? 'text-ink' : 'text-ink-subtle'
+                                }`}
+                                onSetActive={() => setActiveSection(section)}
+                                onClick={() => setMobileMenuOpen(false)}
+                            >
+                                {section.charAt(0).toUpperCase() + section.slice(1)}
+                            </Link>
+                        ))}
+                        <button
+                            type="button"
+                            onClick={() => {
+                                handleResumeClick();
+                                setMobileMenuOpen(false);
+                            }}
+                            className="py-2.5 text-left text-ink-subtle hover:text-ink transition-colors"
+                        >
+                            Resume
+                        </button>
+                    </div>
+                </div>
+            )}
         </>
     );
 };

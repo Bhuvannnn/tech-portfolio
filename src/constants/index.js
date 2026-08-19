@@ -1,6 +1,5 @@
 import project1 from "../assets/projects/project-1.jpg";
 import project2 from "../assets/projects/project-2.png";
-import project3 from "../assets/projects/project-3.png";
 import project4 from "../assets/projects/project-4.jpg";
 import project5 from "../assets/projects/project-5.png";
 import project6 from "../assets/projects/project-6.png";
@@ -11,7 +10,6 @@ import project10 from "../assets/projects/project-10.png";
 
 import uscLogo from "../assets/companies/usc.png";
 import promptSoftechLogo from "../assets/companies/prompt-softech.png";
-import tornadoComputersLogo from "../assets/companies/tornado-computers.png";
 import vueInternationalLogo from "../assets/companies/vue-international.svg";
 import easleyDunnLogo from "../assets/companies/easley_dunn_productions_logo.jpeg";
 import indusUniversityLogo from "../assets/companies/indus.svg";
@@ -22,8 +20,6 @@ const getCompanyLogo = (companyName) => {
       return uscLogo;
     case "Prompt Softech":
       return promptSoftechLogo;
-    case "Tornado Computers":
-      return tornadoComputersLogo;
     case "VueInternational":
       return vueInternationalLogo;
     case "Easley-Dunn Productions, Inc.":
@@ -37,64 +33,66 @@ const getCompanyLogo = (companyName) => {
   }
 };
 
-export const HERO_CONTENT = `Software Engineer & Data Practitioner blending full-stack engineering, ML pipelines, and real-time systems to build scalable, intelligent products. `;
+export const ABOUT_TEXT = `Founding software engineer building event-driven AI systems: Kafka pipelines, LangChain agents and low-latency PostgreSQL serving for real-time products.
 
-export const ABOUT_TEXT = `Software Engineer specializing in scalable systems and machine learning applications. 
+Experience spans RAG and multi-agent workflows, AWS/Terraform data platforms and FastAPI services that replaced slow manual reporting in healthcare.
 
-Expertise spans transformers, LSTMs, backend engineering (Node.js, Python, SQL), and cloud data pipelines on AWS/GCP.
-
-Delivering real-world ML solutions in NLP, privacy, and analytics with solid engineering practices.`;
+Taught LLM-powered agents and real-time AI systems to 360+ students at USC.`;
 
 export const EXPERIENCES = [
   {
     year: "July 2025 - Present",
-    role: "Software Development Engineer",
+    role: "Founding Software Engineer",
     company: "Easley-Dunn Productions, Inc.",
     logo: getCompanyLogo("Easley-Dunn Productions, Inc."),
     bullets: [
-      "Led cross-functional Agile team in aligning runtime data flow across 5 systems; reduced integration bugs by 40% and accelerated QA by 30% via schema validation and telemetry workflows.",
-      "Developed real-time telemetry and crash logging pipeline in Unity (C#) using JSON and runtime hooks, improving observability and debugging efficiency by 60% during Agile sprints.",
-      "Orchestrated Apache Kafka streaming pipelines across 5 distributed systems with schema validation frameworks, reducing data integration errors by 40% and improving ML deployment cycles by 30%.",
-      "Architected real-time data ingestion pipelines processing 100K+ events/hour using Python and JSON, implementing automated anomaly detection that improved system observability and reduced debugging time by 60%."
+      "Architected event-driven AI data pipeline using Apache Kafka across 6 distributed microservices, enabling real-time player behavior ingestion and ML feature serving at scale, reducing data integration errors by 40% and accelerating model deployment cycles by 30%.",
+      "Built agentic AI recommendation system for in-game pack and player suggestions by integrating LangChain-based workflows with telemetry, increasing user engagement metrics by driving context-aware, model-driven content surfacing.",
+      "Designed and optimized AI inference-serving database layer using PostgreSQL composite indexing for player recommendation and matchmaking models, reducing average query latency from 2s to under 100ms and supporting 6 concurrent team data streams.",
+      "Accelerated backend development by 30% by using Cursor and Claude Code to generate implementation drafts, tests and design artifacts, while critically reviewing outputs using skills and agents before production use.",
+      "Revamped a legacy data validation service by optimizing PostgreSQL lookups and adding composite indexes, cutting average query latency from 2 seconds to under 100ms.",
+      "Owned telemetry ingestion services using C# /.NET Core with RESTful APIs to process real-time events from 5 distributed systems (partnered with PM and downstream teams), which reduced data ingestion latency by 60% by redesigning async processing.",
     ],
-    technologies: ["C#", "RESTAPIs", "JSON", "Runtime Hooks", "Agile", "Telemetry", "Crash Logging", "Apache Kafka", "Distributed Systems"],
+    technologies: ["C#", ".NET Core", "Apache Kafka", "LangChain", "PostgreSQL", "REST APIs", "Telemetry"],
   },
   {
     year: "May 2024 - May 2025",
-    role: "Teaching Assistant",
+    role: "3x Lead Teaching Assistant",
     company: "University of Southern California",
     logo: getCompanyLogo("University of Southern California"),
     bullets: [
-      "Mentored 360+ students in system architecture design and algorithm optimization, implementing design patterns and OOP principles in Python and C#, achieving 90% success rate in scalable, production-ready applications.",
-      "Architected 6+ DevOps simulation environments with Firebase real-time databases and automated CI/CD pipelines, enabling students to process 10K+ events and implement microservices testing frameworks using JUnit.",
-      "Mentored 360+ students in data-driven game analytics, teaching Python statistical analysis and machine learning algorithms for player behavior prediction, resulting in 90% of teams implementing predictive models.",
-      "Engineered data science curricula integrating real-time analytics frameworks, enabling students to process 10K+ gameplay events through ETL pipelines and build recommendation systems using collaborative filtering."
+      "Drove engineering excellence for 360+ students by conducting code reviews and enforcing design patterns (OOP) in Python/C#, resulting in a 90% deployment success rate for production-ready applications.",
+      "Architected 6+ interactive simulation platforms integrating real-time event streams and ML components, enabling students to process 10K+ events and experiment with AI-driven system design.",
+      "Designed and delivered 6+ curriculum modules on LLM-powered game agents, reinforcement learning, behavior-tree orchestration and real-time AI decision systems to 360+ students across USC's Advanced Game Development program.",
     ],
-    technologies: ["C#", "Python", "SQL", "Firebase"],
+    technologies: ["Python", "C#", "ML", "LLMs", "Reinforcement Learning"],
+  },
+  {
+    year: "December 2023 - May 2025",
+    role: "Software Engineer",
+    company: "Derren Healthcare",
+    bullets: [
+      "Engineered a REST API data ingestion service in Python and FastAPI backed by PostgreSQL that replaced manual CSV exports from 3 internal systems, reducing reporting lag from 7 days to under 6 hours for clinical operations and analytics teams.",
+      "Provisioned scalable cloud infrastructure using Terraform across AWS (Lambda, S3, RDS PostgreSQL), eliminating manual console deploys and giving the 4-person engineering team reproducible, Git-tracked environments for dev, staging and production.",
+      "Refactored synchronous billing service into an event-driven microservice using Kafka as the message broker, decoupling payment processing from patient record updates and eliminating 6–8 hours of cascading downtime and improved system observability.",
+      "Built a RAG pipeline using LangChain, Pinecone vector db and OpenAI API that indexed 50K internal documents and served grounded answers via REST API, reducing average support ticket resolution time by 35% across 3 internal teams.",
+      "Developed a multi-agent workflow using LangGraph with tool calling against internal REST APIs and PostgreSQL database, automating a 5-step research report generation process that previously took analysts 3 hrs per report.",
+      "Accelerated model training iteration by 3× by building PySpark feature pipeline on AWS EMR that preprocessed 1M+ tabular rows into columnar Parquet files stored in S3, replacing an in-notebook pandas workflow that OOM-crashed on datasets over 2GB.",
+    ],
+    technologies: ["Python", "FastAPI", "PostgreSQL", "Terraform", "AWS", "Kafka", "LangChain", "LangGraph", "Pinecone", "PySpark"],
   },
   {
     year: "December 2022 - May 2023",
     role: "Data Scientist Intern", 
     company: "Prompt Softech",
-    logo: getCompanyLogo("Prompt Softech"),
+    logo: getCompanyLogo("Panth Softech"),
     bullets: [
-      "Developed distributed microservices architecture using Spring Boot and Kubernetes orchestration; implemented asynchronous processing with PostgreSQL, improving pipeline scalability by 40% and enabling fault-tolerant model deployment.",
-      "Designed CI/CD pipelines with Jenkins and GitHub Actions to automate build, test, and deployment across microservices, cutting integration overhead by 30% and improving release frequency with GitOps-enabled rollbacks.",
-      "Deployed production LSTM model achieving 93% accuracy in stock price prediction, processing multi-modal datasets (price + sentiment) through feature engineering pipelines and generating $12K+ in trading profits for 12 clients.",
-      "Optimized big data workflows using Apache Hadoop and Spark, reducing 50GB+ dataset retrieval time by 35% and enabling real-time predictive analytics."
+      "Developed customer-facing ML inference service (Java/Spring Boot) on Kubernetes with Kafka-based async execution, scaling throughput 40% and improving reliability with retries and failure recovery",
+      "Designed CI/CD quality gates (unit tests, integration tests, static checks) in Jenkins + Docker, reducing integration failures by 30% and accelerated release cadence by automating build-test-deploy",
+      "Built feature engineering pipeline using Pandas and NumPy to process 12+ years of financial data, implementing technical indicators and NLP-based sentiment scores, reducing model training time by 40%",
+      "Developed and deployed LSTM-based stock forecasting model using Python and TensorFlow, integrating price data and sentiment analysis from 10K+ news articles, achieving 93% F1 Score",
     ],
-    technologies: ["PyTorch", "ML", "SQL", "Tensorflow", "MetaTrader", "MQL", "JavaScript", "React.js", "Node.js"],
-  },
-  {
-    year: "June 2021 - July 2021",
-    role: "Data Analyst Intern",
-    company: "Tornado Computers",
-    logo: getCompanyLogo("Tornado Computers"),
-    bullets: [
-      "Built real-time anomaly detection system achieving 92% accuracy using Apache Kafka streaming and IoT sensor fusion, implementing ensemble machine learning models for predictive maintenance across 50+ hardware systems.",
-      "Implemented TensorFlow-based neural networks and Airflow-orchestrated pipelines processing 120K+ sensor readings daily, reducing operational costs by 87%."
-    ],
-    technologies: ["Python", "IOT", "Raspberry Pi", "Postgres", 'Spatial Recognition'],
+    technologies: ["PyTorch", "Java", "Spring Boot", "SQL", "Tensorflow", "Kafka", "Jenkins", "JavaScript", "Docker"],
   },
   {
     year: "June 2020 - October 2020",
@@ -102,8 +100,8 @@ export const EXPERIENCES = [
     company: "VueInternational",
     logo: getCompanyLogo("VueInternational"),
     bullets: [
-      "Implemented React/Node.js architecture with Redis caching and MongoDB clustering, boosting API throughput by 25% and supporting 2x concurrent users via optimized indexing.",
-      "Dockerized and integrated Stripe APIs to streamline secure payment workflows, reducing transaction errors by 20%."
+      "React/Node architecture with Redis and MongoDB; 25% API throughput gain and 2× concurrent users.",
+      "Dockerized Stripe integration; reduced payment errors 20%.",
     ],
     technologies: ["SqLite", "Stripe", "API Integration"],
   },
@@ -111,9 +109,56 @@ export const EXPERIENCES = [
 
 export const PROJECTS = [
   {
+    title: "TrajectoryCal: Trajectory-Level Confidence Calibration for AI Agents",
+    listTitle: "TrajectoryCal",
+    stat: "500+ users",
+    liveDemo: "https://bhuvanshah.com/trajectorycal/",
+    shortDescription: "Catch AI agent failures before they reach users.",
+    description: `TrajectoryCal is an open-source implementation inspired by Holistic Trajectory Calibration (HTC) and the General Agent Calibrator (GAC) from the paper Agentic Confidence Calibration (Zhang et al., arXiv:2601.15778). It predicts when multi-step AI agent runs are likely to fail using process signals from the entire execution trajectory — not just the final LLM answer.
+
+Problem:
+AI agents often fail while still looking confident. Single-turn calibration misses what breaks multi-step runs: tool errors, plan churn, confidence drift, and contradictions across the trajectory.
+
+Key Technical Features:
+- Process-centric calibration: scores the whole agent run with 12+ interpretable HTC-style features (tc_feat_*)
+- Sparse L1 logistic regression + optional isotonic calibration → calibrated P(success)
+- GAC transfer: robust median/IQR standardization for out-of-domain trajectories without refitting
+- Runtime policy engine: continue, request_data, run_verifier, escalate_human, stop
+- LangGraph demo agent → FastAPI event ingest → SQLite trajectory store → feature extractor → calibrator → online scoring API
+- Full observability stack: Prometheus metrics, Grafana dashboards, OpenTelemetry/Jaeger traces
+- Hexagonal architecture with pytest, mypy, ruff, and ~85% core test coverage
+
+Results (held-out validation, n_val≈80):
+- GAC + logistic calibrator: ECE 0.09, Brier 0.14, AUROC 0.87
+- Last-step confidence baseline: ECE 0.42, Brier 0.30, AUROC 0.69
+- ~79% relative ECE improvement vs last-step confidence; AUROC 0.69 → 0.87
+- OOD domain transfer without refit: ECE 0.13, AUROC 0.81`,
+    technologies: ["Python", "FastAPI", "LangGraph", "scikit-learn", "SQLite", "Docker", "Prometheus", "Grafana", "OpenTelemetry", "Pydantic", "pytest"],
+    github: "https://github.com/Bhuvannnn/TrajectoryCal",
+  },
+  {
+    title: "Handback: Governed Engineering Delegation for Coding Agents",
+    listTitle: "Handback",
+    stat: "3 enterprise clients, 100+ employees each",
+    shortDescription: "Turn team requests into one evidence-backed draft PR -> merge -> deploy.",
+    description: `Handback is a governed engineering-delegation layer for small software teams. A requester describes desired behavior from a familiar work channel; Handback clarifies intent, produces a testable specification and bounded work graph, gets technical-owner approval, runs isolated coding-agent stages under test and cost controls, and returns one review-ready draft pull request with provenance evidence.
+
+Key Technical Features:
+- Channel-neutral domain schemas (intent, lifecycle, actors, artifacts, budgets, capabilities) in TypeScript and Zod across a pnpm monorepo
+- Specification completeness admission and 1–3 node DAG work-graph validation so execution only starts from an approved, acyclic scope
+- Guarded-state transitions with compare-and-swap version/epoch keys, atomic commit, crash injection, and gapless append-only audit replay
+- Control-plane outbox leasing, callback ordering/dedupe, destination reconciliation, and budget reservation with hard cost ceilings before dispatch
+- Short-stage scheduler adapter with signed wake auth and a 1,000-run offline spike covering crash, replay, forgery, quota, and cancel paths
+- Repository execution-manifest admission and digest-bound artifact provenance that reject traversal, symlink, bomb, and substitution attacks
+- GitHub capability-provenance and repository-registration admission contracts plus governance audit scripts for pins, IDs, negatives, and baseline evidence`,
+    technologies: ["TypeScript", "Zod", "Vitest", "pnpm", "Node.js", "Cloudflare Workers", "D1", "Inngest", "GitHub App", "Slack"],
+    github: "https://github.com/Bhuvannnn/handback",
+  },
+  {
     title: "Compact JSON (CJSON): Token-Efficient Serialization Format",
+    listTitle: "CJSON",
     image: project10,
-    shortDescription: "A token-efficient, human-readable serialization format optimized for LLM interactions with 40-70% token reduction.",
+    shortDescription: "Compact serialization for LLMs — 40–70% fewer tokens than JSON.",
     description: `Compact JSON (CJSON) is a production-ready token-efficient serialization format inspired by TOON and optimized for LLM interactions. The library provides encode/decode/parsing APIs with rich error reporting.
 
 Key Technical Achievements:
@@ -128,11 +173,14 @@ Key Technical Achievements:
 - Full test coverage with Vitest and comprehensive benchmarks for performance optimization`,
     technologies: ["TypeScript", "JSON", "Parsing", "Encoding", "AST", "NPM Package", "CI/CD"],
     github: "https://github.com/Bhuvannnn/CJSON",
+    liveDemo: "https://bhuvanshah.com/cjson/",
+    npm: "@bhuvanshah/cjson",
   },
   {
     title: "NoteScape: Semantic Knowledge Graph Visualization System",
+    listTitle: "NoteScape",
     image: project9,
-    shortDescription: "A full-stack app that turns your notes into an interactive knowledge graph.",
+    shortDescription: "Turn scattered notes into an interactive knowledge graph.",
     description: `Developed NoteScape, a full-stack application that transforms scattered notes into an interactive knowledge graph by automatically detecting relationships between ideas.
 
 Key Technical Features:
@@ -148,8 +196,9 @@ Key Technical Features:
   },
 
   {title: "SpotifyDash: Desktop Music Control Widget",
+    listTitle: "SpotifyDash",
     image: project8,
-    shortDescription: "A macOS widget for instant Spotify control.",
+    shortDescription: "Spotify playback and track info from the macOS menu bar.",
     description: `SpotifyDash is a macOS widget application built with SwiftUI and WidgetKit that provides users with instant access to their Spotify playback controls and real-time track information directly from their desktop.
 
 Key Features:
@@ -165,8 +214,9 @@ Key Features:
   },
 
   {title: "Healthcare Resource Optimization and Dashboard",
+    listTitle: "Healthcare Dashboard",
     image: project7,
-    shortDescription: "A real-time dashboard for healthcare resource monitoring.",
+    shortDescription: "Live view of beds, staff load, and equipment in hospitals.",
     description: `Designed and developed a real-time Healthcare Resource Dashboard using Python, Flask, and PostgreSQL, enabling administrators to monitor bed occupancy, staff workload, and equipment usage.
 
 Key Achievements:
@@ -182,8 +232,9 @@ Key Achievements:
   },
 
   {title: "Statistical Analysis of Cultural Representation in Video Games and it's Impact on Player Anxiety & Engagement",
+    listTitle: "Game Culture Study",
     image: project6,
-    shortDescription: "Research on cultural representation and player anxiety in video games.",
+    shortDescription: "How cultural representation in games shapes player anxiety.",
     description: `In this project, I spearheaded a research initiative to explore how culturally relevant elements in video games affect player anxiety and engagement.
 
 Research Methodology:
@@ -204,8 +255,9 @@ github: "https://github.com/Bhuvannnn/Statistical-Analysis-of-Cultural-Represent
   },
   
   {title: "Real-Time Collaborative Document Platform",
+    listTitle: "Collab Docs",
     image: project5,
-    shortDescription: "A real-time collaborative document editing platform.",
+    shortDescription: "Collaborative docs with section-specific RBAC.",
     description: `Developed a full-stack real-time collaborative document editing platform using microservices architecture, enabling multiple users to simultaneously edit and collaborate on documents with features similar to Google Docs.
 Key Technical Achievements:
 - Engineered a scalable microservices architecture using Node.js and Express.js, implementing JWT authentication, real-time WebSocket communication, and document management services, achieving 99.9% service availability
@@ -219,8 +271,9 @@ github: "https://github.com/Bhuvannnn/real-time-collab",
   },
   {
     title: "Assessing and Masking of Personally Identifiable Information (PII)",
+    listTitle: "PII Masking",
     image: project1,
-    shortDescription: "A PII detection and masking system.",
+    shortDescription: "Mask sensitive text with a DeBERTa NER model.",
     description: `The project involves advancing privacy protection by designing a Named Entity Recognition (NER) system using the DeBERTaV3 model as its backbone.
 
 Key Technical Innovations:
@@ -236,8 +289,9 @@ github: "https://github.com/Bhuvannnn/PII-Detection-and-Masking",
   },
   {
     title: "Me, Myself and Time: A Game based on Time Travel",
+    listTitle: "Me, Myself and Time",
     image: project2,
-    shortDescription: "A Unity 2D game about time travel.",
+    shortDescription: "A Unity time-travel game with player analytics.",
     description: `A comprehensive 6-month project for the 'Advanced Mobile Devices and Game Consoles' course, developing a Unity 2D game focused on time travel mechanics.
 
 Game Development Features:
@@ -257,31 +311,10 @@ Analytics and Visualization:
     github: "https://github.com/Bhuvannnn/Me-Myself-and-Time",
   },
   {
-    title: "Portfolio Website",
-    image: project3,
-    shortDescription: "My personal portfolio website.",
-    description: `A modern, responsive portfolio website showcasing my projects and professional experience with a sleek, interactive design.
-
-Technical Implementation:
-- Built with React.js for dynamic, interactive user interface and component-based architecture
-- Styled using Tailwind CSS for modern, responsive design across all device sizes
-- Integrated Bootstrap components for enhanced UI elements and consistent styling
-- Implemented smooth animations and transitions using Framer Motion for engaging user experience
-- Designed with mobile-first approach ensuring optimal performance on all devices
-
-Key Features:
-- Responsive design that adapts seamlessly to desktop, tablet, and mobile devices
-- Interactive project showcase with detailed modals and live demo links
-- Professional contact form with real-time validation and submission handling
-- Smooth scrolling navigation with active section highlighting
-- Modern glassmorphism design elements with gradient backgrounds and blur effects`,
-    technologies: ["React", "Tailwind", "Bootstrap", "JavaScript"],
-    github:"https://github.com/Bhuvannnn/tech-portfolio",
-  },
-  {
     title: "Forecast Finesse: Analysing stock performance",
+    listTitle: "Forecast Finesse",
     image: project4,
-    shortDescription: "A platform for sentiment analysis and real-time stock trading.",
+    shortDescription: "News and social sentiment paired with live NASDAQ trading.",
     description: `A comprehensive platform integrating advanced sentiment analysis with real-time stock trading capabilities for NASDAQ-listed companies.
 
 Sentiment Analysis Engine:
@@ -309,8 +342,8 @@ Performance Results:
 export const EDUCATION = [
   {
     year: "2023 - 2025",
-    degree: "Master of Science in Computer Science",
-    institution: "University of Southern California",
+    degree: "University of Southern California",
+    institution: "Master of Science in Computer Science",
     logo: getCompanyLogo("University of Southern California"),
     gpa: "3.61/4.0",
     description: "Specialized in Artificial Intelligence, Machine Learning, and Software Engineering with a focus on advanced algorithms, data structures, and system design. Completed coursework in natural language processing, computer vision, and distributed systems.",
@@ -336,8 +369,8 @@ export const EDUCATION = [
   },
   {
     year: "2019 - 2023",
-    degree: "Bachelor of Technology in Computer Science",
-    institution: "Indus University",
+    degree: "Indus University",
+    institution: "Bachelor of Technology in Computer Science",
     logo: getCompanyLogo("Indus University"),
     gpa: "4.0/4.0",
     description: "Completed comprehensive coursework in computer science fundamentals including programming, data structures, algorithms, software engineering, and database management. Gained strong foundation in software development and problem-solving skills.",
@@ -363,7 +396,7 @@ export const EDUCATION = [
 ];
 
 export const CONTACT = {
-  address: "Los Angeles, California, United States",
+  address: "San Francisco Bay Area, CA",
   email: "bhuvanshah288@gmail.com",
   phone: "+1 (213) 331-1360",
   website: "bhuvanshah.com",
@@ -393,26 +426,3 @@ export const SOCIAL_LINKS = [
   },
 ];
 
-// Add skills data for the radar chart
-export const SKILLS = [
-  {
-    category: "Languages",
-    skills: ["Python", "JavaScript", "TypeScript", "C#", "C++", "SQL", "Swift"]
-  },
-  {
-    category: "AI/ML",
-    skills: ["PyTorch", "TensorFlow", "NLP", "Generative AI", "LLMs", "Neural Networks", "Data Science"]
-  },
-  {
-    category: "Frontend",
-    skills: ["React", "Next.js", "HTML/CSS", "Tailwind", "UI/UX"]
-  },
-  {
-    category: "Backend",
-    skills: ["Node.js", "Express", "Flask", "Django", "FastAPI", "Spring Boot", "REST API", "GraphQL"]
-  },
-  {
-    category: "Databases",
-    skills: ["MongoDB", "PostgreSQL", "MySQL", "Firebase", "Redis", "SQLite"]
-  }
-];

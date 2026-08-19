@@ -1,0 +1,85 @@
+{
+  "_framework-DC_sNd-Z.js": {
+    "file": "assets/framework-DC_sNd-Z.js",
+    "name": "framework",
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js"
+    ]
+  },
+  "_rolldown-runtime-S-ySWqyJ.js": {
+    "file": "assets/rolldown-runtime-S-ySWqyJ.js",
+    "name": "rolldown-runtime"
+  },
+  "app/components/CapabilityCatalogue.tsx": {
+    "file": "assets/CapabilityCatalogue-DFl0ustY.js",
+    "name": "CapabilityCatalogue",
+    "src": "app/components/CapabilityCatalogue.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_framework-DC_sNd-Z.js"
+    ]
+  },
+  "app/components/ShaderInterlude.tsx": {
+    "file": "assets/ShaderInterlude-CWZYcfdr.js",
+    "name": "ShaderInterlude",
+    "src": "app/components/ShaderInterlude.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-DC_sNd-Z.js"
+    ],
+    "dynamicImports": [
+      "node_modules/@shadergradient/react/dist/index.mjs"
+    ]
+  },
+  "app/components/WorkArchive.tsx": {
+    "file": "assets/WorkArchive-W2wqhS-M.js",
+    "name": "WorkArchive",
+    "src": "app/components/WorkArchive.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_framework-DC_sNd-Z.js"
+    ]
+  },
+  "node_modules/@shadergradient/react/dist/index.mjs": {
+    "file": "assets/dist-CIQ689-j.js",
+    "name": "dist",
+    "src": "node_modules/@shadergradient/react/dist/index.mjs",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_framework-DC_sNd-Z.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "assets/layout-segment-context-BZecV4PD.js",
+    "name": "layout-segment-context",
+    "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-DC_sNd-Z.js"
+    ]
+  },
+  "virtual:vinext-app-browser-entry": {
+    "file": "assets/index-Bq4n00h5.js",
+    "name": "index",
+    "src": "virtual:vinext-app-browser-entry",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_framework-DC_sNd-Z.js"
+    ],
+    "dynamicImports": [
+      "node_modules/vinext/dist/shims/layout-segment-context.js",
+      "virtual:vinext-app-browser-entry",
+      "app/components/CapabilityCatalogue.tsx",
+      "app/components/WorkArchive.tsx",
+      "app/components/ShaderInterlude.tsx"
+    ]
+  }
+}
