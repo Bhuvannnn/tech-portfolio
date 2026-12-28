@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ABOUT_TEXT, CONTACT, JOBS, SOCIAL_LINKS } from '../constants';
 import { BlurFade } from './BlurFade';
-import profilePic from "../assets/BhuvanProfile.jpg";
+import profilePic from "../assets/bhuvan-snow-profile.jpg";
 import { 
     FaMapMarkerAlt, 
     FaEnvelope, 
@@ -79,20 +79,18 @@ const About = () => {
                     {/* Profile Header */}
                     <div className="corporate-card screen-line-before screen-line-after border-x border-[#7C9A9A]/30">
                         <div className="flex border-b border-[#7C9A9A]/30">
-                            <div className="shrink-0 border-r border-[#7C9A9A]/30 relative">
-                                <div className="mx-0.5 my-0.75">
-                                    <img
-                                        className="size-32 rounded-full ring-1 ring-slate-200 dark:ring-slate-700 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 select-none sm:size-40"
-                                        alt="Bhuvan Shah's avatar"
-                                            src={profilePic} 
-                                    />
-                                </div>
+                            <div className="flex shrink-0 items-center justify-center border-r border-[#7C9A9A]/30 p-2">
+                                <img
+                                    className="block size-28 rounded-full object-cover object-[center_62%] ring-1 ring-slate-200 ring-offset-2 ring-offset-white select-none dark:ring-slate-700 dark:ring-offset-slate-900 sm:size-[9.25rem]"
+                                    alt="Bhuvan Shah's avatar"
+                                    src={profilePic}
+                                />
                             </div>
 
                             <div className="flex flex-1 flex-col">
                                 <div className="flex grow items-end pb-1 pl-4">
                                     <div className="line-clamp-1 font-mono text-xs text-slate-300 dark:text-slate-700 select-none max-sm:hidden">
-                                        San Francisco Bay Area, CA
+                                        {CONTACT.address}
                                     </div>
                                 </div>
 

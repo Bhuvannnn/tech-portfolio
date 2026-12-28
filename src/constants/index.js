@@ -33,7 +33,7 @@ const getCompanyLogo = (companyName) => {
   }
 };
 
-export const ABOUT_TEXT = `Founding software engineer building event-driven AI systems: Kafka pipelines, LangChain agents and low-latency PostgreSQL serving for real-time products.
+export const ABOUT_TEXT = `Software engineer at AWS working on financial data infrastructure and AI-native workflows. Previously a founding software engineer building event-driven AI systems: Kafka pipelines, LangChain agents and low-latency PostgreSQL serving for real-time products.
 
 Experience spans RAG and multi-agent workflows, AWS/Terraform data platforms and FastAPI services that replaced slow manual reporting in healthcare.
 
@@ -41,7 +41,17 @@ Taught LLM-powered agents and real-time AI systems to 360+ students at USC.`;
 
 export const EXPERIENCES = [
   {
-    year: "July 2025 - Present",
+    year: "September 2026 - Present",
+    role: "Software Engineer",
+    company: "AWS",
+    bullets: [
+      "Optimized financial data infrastructure and backend services using AWS, SQL, ClickHouse, distributed systems, introducing automated data-quality checks, lineage-aware processing and AI-assisted root-cause analysis that improved reliability to 99.999%.",
+      "Built AI-native workflows using LLMs, tool-calling, reusable skills/sub-agents and automated evals, grounding agents in governed AWS financial datasets to automate reporting and profitability analysis, improving insight-generation time by 97%.",
+    ],
+    technologies: ["AWS", "SQL", "ClickHouse", "LLMs"],
+  },
+  {
+    year: "July 2025 - August 2026",
     role: "Founding Software Engineer",
     company: "Easley-Dunn Productions, Inc.",
     logo: getCompanyLogo("Easley-Dunn Productions, Inc."),
@@ -104,6 +114,21 @@ export const EXPERIENCES = [
       "Dockerized Stripe integration; reduced payment errors 20%.",
     ],
     technologies: ["SqLite", "Stripe", "API Integration"],
+  },
+];
+
+export const OPEN_SOURCE_PROJECTS = [
+  {
+    role: "Open Source Contributor",
+    company: "AutoMQ",
+    description:
+      "I contribute to AutoMQ, a Kafka-compatible platform for real-time data streaming. It stores stream data in cloud object storage so compute and storage can scale independently.",
+  },
+  {
+    role: "Open Source Contributor",
+    company: "Docusaurus (Meta Open Source)",
+    description:
+      "I contribute to Docusaurus, a React-based tool that turns Markdown and MDX into documentation websites. It supports versioned docs so users can find the right guide for their release.",
   },
 ];
 
@@ -345,58 +370,55 @@ export const EDUCATION = [
     degree: "University of Southern California",
     institution: "Master of Science in Computer Science",
     logo: getCompanyLogo("University of Southern California"),
-    gpa: "3.61/4.0",
-    description: "Specialized in Artificial Intelligence, Machine Learning, and Software Engineering with a focus on advanced algorithms, data structures, and system design. Completed coursework in natural language processing, computer vision, and distributed systems.",
-    relevantCourses: [
-      "Analysis of Algorithms",
-      "Web Technologies",
-      "Machine Learning",
-      "Deep Learning",
-      "Applied Natural Language Processing",
-      "Database Systems",
-      "Information Retrieval and Web Search Engines",
-      "Research Methods and Analysis",
-      "Advanced Mobile Devices and Game Consoles",
+    gpa: "3.7/4.0",
+    activities: [
+      {
+        title: "Competitive Programmer | LeetCode",
+        icon: "leetcode",
+        detail:
+          "Consistently ranked under 500 out of 25,000+ global participants in LeetCode's weekly and bi-weekly contests.",
+      },
+      {
+        title: "Open Source Contributor | Docusaurus (Meta Open Source)",
+        icon: "meta",
+        detail:
+          "Active contributor to Docusaurus, an open-source project by Meta. Submitted pull requests for bug fixes and documentation, collaborating with the developer community.",
+      },
+      {
+        title: "Graduate Teaching Assistant | USC Viterbi School of Engineering",
+        icon: "usc",
+        detail:
+          "Teaching Assistant for Advanced Mobile Devices and Game Consoles, mentoring 360+ graduate students.",
+      },
     ],
-    achievements: [
-      "Teaching Assistant for Graduate level course on Advanced Mobile Devices and Game Consoles, mentoring 360+ graduate students",
-      "Published research on cultural representation in video games and its impact on player anxiety",
-      "Developed multiple full-stack applications and machine learning models with real-world applications",
-      "Active participant in USC's Computer Science graduate program with focus on AI/ML research",
-      "Consistently ranked under 500 out of 25,000+ global participants in LeetCode bi-weekly contests",
-      "Open Source Contributor to Docusaurus by Meta",
-    ]
   },
   {
     year: "2019 - 2023",
     degree: "Indus University",
     institution: "Bachelor of Technology in Computer Science",
     logo: getCompanyLogo("Indus University"),
-    gpa: "4.0/4.0",
-    description: "Completed comprehensive coursework in computer science fundamentals including programming, data structures, algorithms, software engineering, and database management. Gained strong foundation in software development and problem-solving skills.",
-    relevantCourses: [
-      "Data Structures & Algorithms",
-      "Object-Oriented Programming",
-      "Database Management Systems",
-      "Software Engineering",
-      "Computer Networks",
-      "Operating Systems",
-      "Web Development",
-      "Mobile Application Development",
-      "Machine Learning Fundamentals",
+    gpa: "9.63 CGPA",
+    activities: [
+      {
+        title: "Honors Student | Indus University",
+        detail: "Graduated in the top percentile with a 9.63 GPA.",
+      },
+      {
+        title: "Tech Community Lead | Indus University Coding Club",
+        detail:
+          "Organized university-wide hackathons, coding workshops, and competitive programming bootcamps attended by 300+ students.",
+      },
+      {
+        title: "Event Organizer & Mentor | Department of Computer Science",
+        detail:
+          "Led technical seminars, project showcases, and placement-prep sessions, mentoring juniors in algorithms, system design, and industry interview preparation.",
+      },
     ],
-    achievements: [
-      "Graduated with honors and distinction in Computer Science",
-      "Strong foundation in multiple programming languages and development frameworks",
-      "Completed multiple software development projects and internships",
-      "Active participant in coding competitions and hackathons",
-      "Organised multiple coding workshops and events",
-    ]
-  }
+  },
 ];
 
 export const CONTACT = {
-  address: "San Francisco Bay Area, CA",
+  address: "Seattle, WA",
   email: "bhuvanshah288@gmail.com",
   phone: "+1 (213) 331-1360",
   website: "bhuvanshah.com",
@@ -406,8 +428,8 @@ export const CONTACT = {
 
 export const JOBS = [
   {
-    title: "Founding SWE",
-    company: "Easley-Dunn Productions, Inc.",
+    title: "Software Engineer",
+    company: "AWS",
   },
 ];
 
